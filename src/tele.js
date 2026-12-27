@@ -30,7 +30,7 @@ function pintar() {
   $('cuenta').textContent = `${S.salidas.length} de 90`;
   $('msg').textContent = aviso || (fase === 'sale' ? '¡Ahí va la bola!' : S.salidas.length > 89 ? 'Han salido todas' : a ? a[0].toUpperCase() + a.slice(1) : n ? 'Gira el bombo para la siguiente' : 'Gira el bombo con el móvil');
   $('msg').className = $('msg').textContent.startsWith('Gira') ? 'guia' : '';
-  $('pie').textContent = !mandos.size ? `Sin mando. Entra con la sala ${sala || '····'}` : !suena() && !S.vozMovil ? 'La voz sale por el móvil. Para oírla aquí, pulsa OK en el mando de la tele' : '';
+  $('pie').textContent = !mandos.size ? `Sin mando. Entra con la sala ${sala || '····'}` : !suena() && !S.vozMovil ? 'La voz sale por el móvil. Para oírla aquí, pulsa una flecha del mando de la tele' : '';
   $('pie').hidden = !$('pie').textContent || fase === 'sala';
   $('conectados').textContent = mandos.size ? (mandos.size > 1 ? `${mandos.size} móviles conectados` : 'Móvil conectado') : '';
   avisar();
@@ -91,6 +91,9 @@ function orden(d, con) {
   }
 }
 addEventListener('pointerdown', () => { audio(); setTimeout(pintar, 300); });
+// La app de tele deja sonar desde el principio; los navegadores piden antes una tecla (en captura: también vale la que mueve los botones)
+audio(); addEventListener('keydown', audio, true);
+setInterval(() => { $('mudo').hidden = suena(); }, 500);
 addEventListener('keydown', (e) => {
   audio(); setTimeout(pintar, 300);
   const ok = e.key === 'Enter' || e.key === ' ';

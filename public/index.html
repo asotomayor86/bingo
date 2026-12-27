@@ -29,10 +29,11 @@ html,body{height:100%;overflow:hidden;font-size:min(1.05vw,1.9vh)}
 .conf{position:fixed;top:-3vh;width:.9rem;height:1.4rem;pointer-events:none;animation:cae 3.2s linear forwards}
 @keyframes cae{to{transform:translate(var(--x),112vh) rotate(900deg)}}
 @media(prefers-reduced-motion:reduce){.conf{display:none}}
+#mudo{font-size:1.8rem;font-weight:700;color:var(--sol);line-height:1.3;margin-top:.8rem}
 </style></head><body>
 <main id="mesa"><section id="esc" aria-label="Bombo"><canvas id="c"></canvas><div id="prog" hidden><div id="barra"></div></div></section>
 <section id="lado"><div id="cab"><div><h2 id="msg" role="status"></h2><p id="cuenta"></p></div><div id="previas" hidden><div id="antes"></div><small>5 bolas anteriores</small></div></div><div id="tablero" aria-label="Números que han salido"></div></section></main>
 <div id="pie" hidden></div>
-<section id="sala"><div><h1>Bingo</h1><p class="g">Coged los cartones y escanead el código con un móvil. Con él se gira el bombo y se saca la bola. Os lo podéis ir pasando.</p><p id="conectados"></p><p id="aviso">Preparando el bombo…</p></div>
+<section id="sala"><div><h1>Bingo</h1><p class="g">Coged los cartones y escanead el código con un móvil. Con él se gira el bombo y se saca la bola. Os lo podéis ir pasando.</p><p id="conectados"></p><p id="aviso">Preparando el bombo…</p><p id="mudo" hidden>La tele está sin sonido. Pulsa una flecha del mando para activarlo.</p></div>
 <div id="qr"><canvas></canvas><p>Código de la sala</p><div id="codigo" class="t">····</div></div></section>
 <script src="tele.js"></script></body></html>
