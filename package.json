@@ -1,0 +1,15 @@
+{
+  "name": "bingo_tv",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/tele.js src/mando.js --bundle --minify --target=es2020 --outdir=public",
+    "test": "node src/pruebas.js"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "peerjs": "^1.5.5",
+    "qrcode": "^1.5.4",
+    "three": "^0.188.0"
+  }
+}

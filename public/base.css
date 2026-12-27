@@ -1,0 +1,9 @@
+@font-face{font-family:Barlow;src:url(fuentes/barlow-800.woff2);font-weight:800;font-display:swap}
+@font-face{font-family:Barlow;src:url(fuentes/barlow-500.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Barlow;src:url(fuentes/barlow-700.woff2);font-weight:700;font-display:swap}
+/* Colores del GameHub */
+:root{--fondo:#0e0a1c;--panel:rgba(24,18,42,.72);--borde:rgba(255,255,255,.14);--tinta:#150d2e;--crema:#f4f1fb;--coral:#7b5cff;--sol:#f5c451;--menta:#46c98b;--acento:#9b8cff;--neon:linear-gradient(90deg,#00e5ff,#7c4dff,#ff2d95)}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font-family:Barlow,sans-serif;font-weight:500;background:var(--fondo);color:var(--crema)}
+h1,h2,.t{font-weight:800;line-height:1;text-transform:uppercase;letter-spacing:.02em}

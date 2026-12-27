@@ -1,0 +1,43 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0e0a1c"><title>Mando del bingo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="base.css"><style>
+body{background:radial-gradient(700px 500px at 80% -10%,#4a2f8f,transparent 60%),radial-gradient(600px 500px at 0 110%,#2a1c5c,transparent 60%),var(--fondo)}
+html,body{height:100%;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+main,form{height:100dvh;padding:max(16px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;justify-content:center;max-width:520px;margin:auto}
+h1{font-size:44px}h2{font-size:28px}p{font-size:18px;line-height:1.35}
+label{font-size:17px;font-weight:700}
+#sala{display:block;width:100%;margin-top:6px;font:700 22px Barlow;text-transform:uppercase;padding:14px;border-radius:10px;border:2px solid #f4f1fb55;background:#2a2147;color:var(--crema);-webkit-user-select:text;user-select:text}
+button{text-transform:uppercase;font:800 20px Barlow;min-height:56px;padding:10px 14px;border:0;border-radius:12px;background:var(--coral);color:#fff;touch-action:manipulation}
+button:disabled{opacity:.5}:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+.borde{background:none;color:var(--crema);border:2px solid #f4f1fb55}
+.texto{background:none;font:500 16px Barlow;text-decoration:underline;text-transform:none;min-height:44px;padding:6px 10px}
+#error{color:var(--sol);min-height:24px}
+#juego{justify-content:flex-start;gap:12px}
+#cab{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+#num{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#fff 0 58%,var(--sol) 60%);color:var(--tinta);display:grid;place-items:center;font-size:40px;font-weight:800}
+#apodo{font-size:22px;font-weight:700;line-height:1.1}#apodo::first-letter{text-transform:uppercase}#antes{font-size:16px;color:#cfc6ea}
+#rueda{flex:1;min-height:0;display:grid;place-items:center;touch-action:none}
+#rueda svg{max-width:100%;max-height:100%;width:100%;height:100%}#aspa{transform-origin:150px 150px}
+.listo #rueda{opacity:.75}
+#ayuda{min-height:50px;text-align:center}
+#sacar{min-height:96px;font-size:30px;background:linear-gradient(90deg,var(--coral) var(--p,0%),#2a2147 var(--p,0%));flex-shrink:0}
+#sacar:disabled{opacity:1;color:#d9d0f5}.listo #sacar{background:var(--sol);color:var(--tinta)}
+#mas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#mas button{font-size:17px;padding:8px 4px}
+#menu{position:fixed;inset:0;background:var(--fondo);overflow:auto;touch-action:pan-y;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
+#menu>div,#enjuego{max-width:420px;margin:auto;display:flex;flex-direction:column;gap:12px}#enjuego{width:100%;margin:0}
+#menu label{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:48px}
+#menu input[type=range]{width:45%;height:44px;accent-color:var(--sol);touch-action:pan-x}#menu input[type=checkbox]{width:28px;height:28px;accent-color:var(--sol);flex:none}
+</style></head><body>
+<form id="entrada"><h1>Mando del bingo</h1><p>Con este móvil giras el bombo y sacas la bola. Agárralo bien y deja espacio a tu alrededor.</p>
+<label id="lsala">Código de la sala<input id="sala" maxlength="4" autocapitalize="characters" autocomplete="off"></label>
+<button id="entrar">Usar como mando</button><p id="error" role="status"></p></form>
+<main id="previa" hidden><h1>¿Listos?</h1><p>Coged vuestros cartones. Con un móvil basta: os lo podéis ir pasando.</p><button id="seguir" hidden></button><button id="nueva">Empezar</button><button class="abre texto">Menú</button></main>
+<main id="juego" hidden><div id="cab"><div id="num"></div><div><p id="apodo" role="status"></p><p id="antes"></p></div><button class="abre texto">Menú</button></div>
+<div id="rueda" aria-label="Manivela"><svg viewBox="0 0 300 300"><g id="aspa" fill="none" stroke="#f5c451"><circle cx="150" cy="150" r="118" stroke-width="9"/><g stroke-width="4"><path d="M32 150H268M150 32V268M66.600 66.600L233.400 233.400M233.400 66.600L66.600 233.400"/><circle cx="150" cy="150" r="62"/></g><circle cx="150" cy="150" r="17" fill="#f5c451"/><circle cx="150" cy="40" r="30" fill="#7b5cff" stroke="#f4f1fb" stroke-width="6"/></g></svg></div>
+<p id="ayuda"></p><button id="sacar"></button><div id="mas"><button id="repetir" class="borde">Repetir</button><button id="linea" class="borde">Línea</button><button id="bingo" class="borde">Bingo</button></div></main>
+<section id="menu" hidden role="dialog" aria-modal="true" aria-labelledby="mt"><div><h2 id="mt">Menú</h2><button id="cerrar">Volver al juego</button>
+<div id="enjuego"><button id="auto" class="borde"></button><button id="deshacer" class="borde">Anular la última bola</button><button id="otrap" class="borde"></button></div>
+<label for="pausa"><span>Pausa en automático: <b id="pausav"></b> s</span><input type="range" id="pausa" min="4" max="20"></label>
+<label for="apodos">Cantar los apodos<input type="checkbox" id="apodos"></label><label for="vozm">Que la voz salga por el móvil<input type="checkbox" id="vozm"></label>
+<button id="nsala" class="texto">Abrir otra sala</button><button id="irse" class="texto">Dejar de usar este móvil</button></div></section>
+<script src="mando.js"></script></body></html>
