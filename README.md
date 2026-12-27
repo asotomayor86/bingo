@@ -24,7 +24,7 @@ Opciones de la dirección: `?calidad=baja` y `?servidor=host:puerto` (PeerServer
 - `src/mando.js`: pantalla del móvil
 - `src/manivela.js`: del movimiento a la velocidad de giro (aquí se ajusta la sensibilidad)
 - `src/sonido.js`: ruido del bombo y voz
-- `public/voz`: números grabados con la voz davefx de Piper (CC0)
+- `public/voz`: números grabados con la voz F2 de Supertonic 3
 - `npm run build` compila; `npm test` comprueba el giro
 
 El emparejamiento usa el servicio público gratuito de PeerJS.
