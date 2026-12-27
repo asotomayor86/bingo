@@ -19,6 +19,7 @@ Opciones de la dirección: `?calidad=baja` y `?servidor=host:puerto` (PeerServer
 
 ## Código
 
+- `src/salida.js`: volver al GameHub y cambiar de sala, igual en todos los juegos party (norma en `INTEGRACION-JUEGOS.md` del hub)
 - `src/tele.js`: partida, tablero y conexión
 - `src/bombo.js`: escena 3D y choques de las bolas
 - `src/mando.js`: pantalla del móvil

@@ -24,7 +24,6 @@ html,body{height:100%;overflow:hidden;font-size:min(1.05vw,1.9vh)}
 #sala p.g{font-size:2.3rem;margin:2rem 0;max-width:22em;line-height:1.35}
 #conectados{font-size:1.9rem;font-weight:700;color:var(--menta);min-height:2.4rem}
 #aviso{font-size:1.6rem;color:#f4f1fbcc;line-height:1.35;max-width:32em;margin:1rem 0 2rem}
-#otra{font:700 1.5rem Barlow;color:var(--crema);background:#18122ae0;border:.15rem solid #f4f1fb88;border-radius:.6rem;padding:.8rem 1.4rem;cursor:pointer}#otra:focus{outline:.35rem solid var(--sol);outline-offset:.25rem}
 #qr{border:.45rem solid transparent;background:linear-gradient(var(--crema),var(--crema)) padding-box,linear-gradient(135deg,#00e5ff,#7c4dff,#ff2d95,#ffea00,#00e676) border-box;color:#150d2e;border-radius:1.2rem;padding:1.8rem;text-align:center}
 #qr canvas{display:block;width:26rem!important;height:26rem!important}#qr p{font-size:1.5rem;margin-top:.8rem}#codigo{font-size:3.6rem;letter-spacing:.15em}
 .conf{position:fixed;top:-3vh;width:.9rem;height:1.4rem;pointer-events:none;animation:cae 3.2s linear forwards}
@@ -34,6 +33,6 @@ html,body{height:100%;overflow:hidden;font-size:min(1.05vw,1.9vh)}
 <main id="mesa"><section id="esc" aria-label="Bombo"><canvas id="c"></canvas><div id="prog" hidden><div id="barra"></div></div></section>
 <section id="lado"><div id="cab"><div><h2 id="msg" role="status"></h2><p id="cuenta"></p></div><div id="previas" hidden><div id="antes"></div><small>5 bolas anteriores</small></div></div><div id="tablero" aria-label="Números que han salido"></div></section></main>
 <div id="pie" hidden></div>
-<section id="sala"><div><h1>Bingo</h1><p class="g">Coged los cartones y escanead el código con un móvil. Con él se gira el bombo y se saca la bola. Os lo podéis ir pasando.</p><p id="conectados"></p><p id="aviso">Preparando el bombo…</p><button id="otra">Cerrar esta sala y abrir otra</button></div>
+<section id="sala"><div><h1>Bingo</h1><p class="g">Coged los cartones y escanead el código con un móvil. Con él se gira el bombo y se saca la bola. Os lo podéis ir pasando.</p><p id="conectados"></p><p id="aviso">Preparando el bombo…</p></div>
 <div id="qr"><canvas></canvas><p>Código de la sala</p><div id="codigo" class="t">····</div></div></section>
 <script src="tele.js"></script></body></html>

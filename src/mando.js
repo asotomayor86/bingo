@@ -2,6 +2,7 @@ import { crearPeer, idSala, q } from './red.js';
 import { Manivela } from './manivela.js';
 import { audio, cantar } from './sonido.js';
 import { APODOS } from './numeros.js';
+import { despedida, salidaMovil } from './salida.js';
 
 const $ = (id) => document.getElementById(id);
 if (q.get('sala')) { $('sala').value = q.get('sala'); $('lsala').hidden = true; }
@@ -37,7 +38,7 @@ function conectar() {
     con.on('data', (d) => {
       if (p !== peer) return;
       if (d.t === 'canta') return cantar(d.pistas);
-      if (d.t === 'cerrada') return irse('La sala se ha cerrado. Escanea el código nuevo de la tele.');
+      if (d.t === 'cerrada') return irse(despedida(d));
       if (d.t === 'mudanza') {
         $('sala').value = d.sala; const u = new URL(location.href); u.searchParams.set('sala', d.sala); history.replaceState(null, '', u);
         est = null; pintar(); clearTimeout(reintento); reintento = setTimeout(conectar, 1800); return;
@@ -118,7 +119,8 @@ $('nueva').onclick = () => enviar({ t: 'empezar', nueva: true });
 $('sacar').onclick = () => enviar({ t: 'sacar' });
 for (const b of ['linea', 'bingo', 'repetir']) $(b).onclick = () => enviar({ t: b });
 const cerrar = () => ($('menu').hidden = true);
-document.querySelectorAll('.abre').forEach((b) => (b.onclick = () => { $('otrap').textContent = 'Terminar esta partida'; $('enjuego').hidden = est?.fase === 'sala'; $('menu').hidden = false; $('cerrar').focus(); }));
+const sinDudas = salidaMovil({ enPartida: () => !!est && est.fase !== 'sala', enviar, cerrarMenu: cerrar });
+$('abrir').onclick = () => { sinDudas(); $('otrap').textContent = 'Terminar esta partida'; $('enjuego').hidden = est?.fase === 'sala'; $('menu').hidden = false; $('cerrar').focus(); };
 $('cerrar').onclick = cerrar;
 $('auto').onclick = () => { enviar({ t: 'auto', si: !est?.auto }); cerrar(); };
 $('deshacer').onclick = () => { enviar({ t: 'deshacer' }); cerrar(); };
@@ -126,5 +128,4 @@ $('otrap').onclick = () => { const t = '¿Seguro? Pulsa otra vez'; if ($('otrap'
 $('pausa').oninput = () => { $('pausav').textContent = $('pausa').value; enviar({ t: 'ajuste', pausa: +$('pausa').value }); };
 $('apodos').onchange = () => enviar({ t: 'ajuste', apodos: $('apodos').checked });
 $('vozm').onchange = () => { audio(); enviar({ t: 'ajuste', vozMovil: $('vozm').checked }); };
-$('nsala').onclick = () => { enviar({ t: 'nueva' }); cerrar(); };
 $('irse').onclick = () => { enviar({ t: 'salir' }); irse('Has salido. Escanea el código de la tele o escribe sus 4 letras.'); };

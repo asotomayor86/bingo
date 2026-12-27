@@ -3,6 +3,7 @@ import { crearPeer, idSala, urlMando, q } from './red.js';
 import { crearBombo } from './bombo.js';
 import { audio, suena, cantar, campana } from './sonido.js';
 import { APODOS } from './numeros.js';
+import { salidaTele } from './salida.js';
 
 const $ = (id) => document.getElementById(id);
 const VUELTAS = 2.5 * 2 * Math.PI; // lo que hay que girar el bombo antes de poder sacar
@@ -85,16 +86,15 @@ function orden(d, con) {
       guardar(); return pintar();
     case 'sala': return volver();
     case 'nueva': return nuevaSala(con);
+    case 'hub': return salida.alHub();
     case 'salir': mandos.delete(con); girando.delete(con); return pintar();
   }
 }
 addEventListener('pointerdown', () => { audio(); setTimeout(pintar, 300); });
 addEventListener('keydown', (e) => {
   audio(); setTimeout(pintar, 300);
-  const ok = e.key === 'Enter' || e.key === ' ', boton = $('otra');
-  if (fase === 'sala' && e.key === 'ArrowDown') { e.preventDefault(); return boton.focus(); }
-  if (e.key === 'ArrowUp') { e.preventDefault(); return boton.blur(); }
-  if (!ok || e.repeat || document.activeElement === boton) return;
+  const ok = e.key === 'Enter' || e.key === ' ';
+  if (!ok || e.repeat) return;
   e.preventDefault();
   if (fase === 'sala') empezar(S.salidas.length > 89); else if (fase === 'juego') { aviso = ''; solo = true; } // sin móvil: gira y saca solo
 });
@@ -113,7 +113,7 @@ function nuevaSala(quien) {
   mandos.clear(); memoria(codigo); $('codigo').textContent = '····'; pintar();
   setTimeout(() => { vieja?.destroy(); cambiando = false; abrirSala(codigo); }, 600);
 }
-$('otra').onclick = () => { $('otra').blur(); nuevaSala(); };
+const salida = salidaTele({ fija: () => fase === 'sala', enPartida: () => fase !== 'sala', nuevaSala, despedir: () => mandos.forEach((m) => m.open && m.send({ t: 'cerrada', hub: true })) });
 function abrirSala(codigo, intentos = 0) {
   codigo ||= codigoNuevo();
   const peer = (peerSala = crearPeer(idSala(codigo)));
