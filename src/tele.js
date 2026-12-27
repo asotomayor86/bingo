@@ -25,8 +25,10 @@ function pintar() {
   $('sala').hidden = fase !== 'sala';
   celdas.forEach((c, i) => (c.className = i + 1 === n ? 'ya' : S.salidas.includes(i + 1) ? 'on' : ''));
   $('antes').innerHTML = S.salidas.slice(-6, -1).reverse().map((x) => `<b>${x}</b>`).join('');
+  $('previas').hidden = S.salidas.length < 2;
   $('cuenta').textContent = `${S.salidas.length} de 90`;
   $('msg').textContent = aviso || (fase === 'sale' ? '¡Ahí va la bola!' : S.salidas.length > 89 ? 'Han salido todas' : a ? a[0].toUpperCase() + a.slice(1) : n ? 'Gira el bombo para la siguiente' : 'Gira el bombo con el móvil');
+  $('msg').className = $('msg').textContent.startsWith('Gira') ? 'guia' : '';
   $('pie').textContent = !mandos.size ? `Sin mando. Entra con la sala ${sala || '····'}` : !suena() && !S.vozMovil ? 'La voz sale por el móvil. Para oírla aquí, pulsa OK en el mando de la tele' : '';
   $('pie').hidden = !$('pie').textContent || fase === 'sala';
   $('conectados').textContent = mandos.size ? (mandos.size > 1 ? `${mandos.size} móviles conectados` : 'Móvil conectado') : '';

@@ -11,7 +11,8 @@ html,body{height:100%;overflow:hidden;font-size:min(1.05vw,1.9vh)}
 #cab{display:flex;align-items:center;gap:1.4rem;min-height:5.6rem}
 #cab>div:first-child{flex:1;min-width:0}
 #msg{font-size:2.9rem;text-transform:none;letter-spacing:0;line-height:1.05}#cuenta{font-size:1.7rem;font-weight:700;color:var(--sol);margin-top:.3rem}
-#antes{display:flex;gap:.6rem}#antes b{width:4.6rem;height:4.6rem;border-radius:50%;background:var(--crema);color:var(--tinta);display:grid;place-items:center;font-weight:800;font-size:2.5rem}
+#msg.guia{font-size:2rem;color:#d9d0f5}#previas{text-align:right}#previas small{display:block;font-size:1.15rem;color:#b7aed0;margin-top:.35rem}
+#antes{display:flex;gap:.6rem;justify-content:flex-end}#antes b{width:4.6rem;height:4.6rem;border-radius:50%;background:var(--crema);color:var(--tinta);display:grid;place-items:center;font-weight:800;font-size:2.5rem}
 #antes b:nth-child(n+3){opacity:.72}
 #tablero{display:grid;grid-template:repeat(9,minmax(0,1fr))/repeat(10,minmax(0,1fr));gap:.5rem;background:var(--panel);border:1px solid var(--borde);border-radius:1.4rem;padding:.9rem;min-height:0}
 #tablero i{font-style:normal;font-weight:800;font-size:3.5rem;display:grid;place-items:center;border-radius:.8rem;background:#ffffff0d;color:#8d82b3}
@@ -31,7 +32,7 @@ html,body{height:100%;overflow:hidden;font-size:min(1.05vw,1.9vh)}
 @media(prefers-reduced-motion:reduce){.conf{display:none}}
 </style></head><body>
 <main id="mesa"><section id="esc" aria-label="Bombo"><canvas id="c"></canvas><div id="prog" hidden><div id="barra"></div></div></section>
-<section id="lado"><div id="cab"><div><h2 id="msg" role="status"></h2><p id="cuenta"></p></div><div id="antes" aria-label="Bolas anteriores"></div></div><div id="tablero" aria-label="Números que han salido"></div></section></main>
+<section id="lado"><div id="cab"><div><h2 id="msg" role="status"></h2><p id="cuenta"></p></div><div id="previas" hidden><div id="antes"></div><small>5 bolas anteriores</small></div></div><div id="tablero" aria-label="Números que han salido"></div></section></main>
 <div id="pie" hidden></div>
 <section id="sala"><div><h1>Bingo</h1><p class="g">Coged los cartones y escanead el código con un móvil. Con él se gira el bombo y se saca la bola. Os lo podéis ir pasando.</p><p id="conectados"></p><p id="aviso">Preparando el bombo…</p><button id="otra">Cerrar esta sala y abrir otra</button></div>
 <div id="qr"><canvas></canvas><p>Código de la sala</p><div id="codigo" class="t">····</div></div></section>
