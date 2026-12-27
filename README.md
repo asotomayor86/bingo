@@ -2,6 +2,10 @@
 
 Juego party del GameHub. La tele muestra el bombo en 3D, el tablero de 90 números y un código QR. Un móvil hace de manivela. No hay jugadores: cada uno juega con su cartón.
 
+## Publicación
+
+Vercel (proyecto `bingo-tv`) está conectado a este repo: cada cambio en `main` se compila y se publica solo. En el hub se abre en `gamehub.family/bingo`.
+
 ## Jugar
 
 1. Abre el juego en la tele y escanea el QR. Pulsa «Usar como mando» y acepta el permiso de movimiento.
