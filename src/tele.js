@@ -170,6 +170,6 @@ if (bombo) {
   bombo.medida();
   let antes = 0;
   const bucle = (t) => { const real = (t - antes) / 1000 || 0; antes = t; avanzar(Math.min(0.08, real), t > 4000 ? real : 0); requestAnimationFrame(bucle); };
-  if (q.has('prueba')) window.prueba = { avanzar, S, orden, get fase() { return fase; } }; else requestAnimationFrame(bucle);
+  if (q.has('prueba')) window.prueba = { avanzar, bombo, S, orden, get fase() { return fase; } }; else requestAnimationFrame(bucle);
 }
 if (!falta || q.has('prueba')) abrirSala(memoria(), memoria() ? 3 : 0); else $('qr').hidden = true;

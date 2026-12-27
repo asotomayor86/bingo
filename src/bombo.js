@@ -64,7 +64,7 @@ export function crearBombo(canvas, { baja = false, densidad = () => 1 } = {}) {
   const heroe = mesh(new T3.SphereGeometry(1, 56, 40), new T3.MeshPhongMaterial({ shininess: 80, specular: '#555', emissive: '#fff', emissiveIntensity: 0.34 }), s, 0, -9, 0, 1); heroe.visible = false;
   const camino = new T3.CatmullRomCurve3([new V(0, 0, 0.85), new V(-0.45, 0, 1.35), new V(-0.5, 0, 1.95), new V(0.1, 0, 2.3), new V(0.75, 0, 2.25)]);
 
-  let P = [], om = 0, pedido = 0, A = null, num = 0, giro = 0;
+  let P = [], om = 0, pedido = 0, A = null, num = 0, giro = 0, yendo = 0;
   const q0 = new T3.Quaternion(), eje = new V(), M = new T3.Matrix4(), pos = new V(), esc = new V(RB, RB, RB), cero = new T3.Matrix4().makeScale(0, 0, 0);
 
   function vestir(n) { num = n; const m = heroe.material; m.map?.dispose(); m.map = m.emissiveMap = lienzo(1024, 512, (x) => dibujar(x, n, 0, 0, 512)); m.needsUpdate = true; }
@@ -76,7 +76,7 @@ export function crearBombo(canvas, { baja = false, densidad = () => 1 } = {}) {
   }
   function mostrar(n) {
     if (A) return;
-    poner(casa(), new V(...MIRA)); heroe.visible = !!n;
+    yendo = 0; poner(casa(), new V(...MIRA)); heroe.visible = !!n;
     if (n) { if (num !== n) vestir(n); const b = grande(); heroe.position.copy(b.pos); heroe.quaternion.copy(b.q); heroe.scale.setScalar(b.s); }
   }
   function llenar(fuera) {
@@ -150,6 +150,10 @@ export function crearBombo(canvas, { baja = false, densidad = () => 1 } = {}) {
     om += ((A ? 0 : pedido) - om) * Math.min(1, dt * (A ? 7 : 4)); if (om < 0.02) om = 0;
     lecho(Math.min(1, om / 4)); giro += om * dt; jaula.rotation.x += om * dt;
     if (A) salida(dt);
+    else if (heroe.visible && (yendo || pedido > 0.5)) { // al volver a girar, la bola anterior se retira
+      yendo += dt / 0.3; const k = Math.max(0, 1 - yendo); heroe.scale.setScalar(grande().s * k * k + 0.001);
+      if (!k) { heroe.visible = false; yendo = 0; }
+    }
     const m = Math.min(5, Math.ceil(dt / 0.011)); for (let i = 0; i < m; i++) paso(Math.min(dt, 0.05) / m);
     for (const b of P) {
       eje.set(om * 0.8 - b.vz * 0.6, b.vy * 0.4, b.vx * 2); const w = eje.length();
@@ -164,5 +168,5 @@ export function crearBombo(canvas, { baja = false, densidad = () => 1 } = {}) {
   }
   addEventListener('resize', medida);
   document.fonts?.load('800 40px Barlow').then(() => { mBolas.map.dispose(); mBolas.map = atlas(); if (num) vestir(num); }).catch(() => {});
-  return { avanzar, medida, llenar, mostrar, girar: (w) => (pedido = w), sacar: (elegir, fin) => (A = { t: 0, elegir, fin }), get giro() { return giro; }, get saliendo() { return !!A; } };
+  return { avanzar, medida, llenar, mostrar, girar: (w) => (pedido = w), sacar: (elegir, fin) => (A = { t: 0, elegir, fin }), get giro() { return giro; }, get aLaVista() { return heroe.visible; } };
 }
